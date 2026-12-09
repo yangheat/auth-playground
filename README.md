@@ -128,3 +128,13 @@ HTTP/HTTPS에 따라 요청에 쿠키 자동 포함 여부를 설정
   | Top-level unsafe GET /logout | window.open | 안 붙음 | 붙음 | 붙음 | 로그아웃 여부 |
   | Cross-site fetch GET /session | fetch(..., { credentials: "include" }) | 안 붙음 | 안 붙음 | CORS 허용 + Secure=true 시 붙음 | Request Headers > Cookie |
   | Cross-site DELETE /logout | fetch(..., { method: "DELETE", credentials: "include" }) | 안 붙음 | 안 붙음 | CORS 허용 + Secure=true 시 붙음 | 로그아웃 여부 |
+
+## 화면
+
+| 화면 | 설명 |
+| --- | --- |
+| ![세션 로그인 전](docs/screenshots/auth-01-session-logged-out.png) | 세션 방식: 쿠키 옵션(HttpOnly, Secure, SameSite)을 선택하고 로그인 |
+| ![기본 옵션 로그인](docs/screenshots/auth-02-session-login-default.png) | 기본 옵션(SameSite=Lax)으로 로그인. JS에서 sessionId가 보이고, 세션 조회 응답에 적용된 옵션이 표시됨 |
+| ![HttpOnly 로그인](docs/screenshots/auth-03-session-login-httponly.png) | HttpOnly를 켜고 로그인. JS에서 쿠키 값이 보이지 않음 |
+| ![외부 사이트 테스트](docs/screenshots/auth-04-external-site-lax.png) | 외부 사이트에서 Cross-site fetch 요청. SameSite=Lax에서는 쿠키가 붙지 않아 401 응답 |
+| ![토큰 로그인](docs/screenshots/auth-05-token-login.png) | 토큰 방식: 로그인 후 access token(JWT) 발급 |
